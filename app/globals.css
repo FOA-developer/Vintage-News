@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+/*
+ * ============================================================
+ *  THEME — single source of truth for brand colours and fonts.
+ *  Change a hex code here and it updates everywhere.
+ *  (Hex codes are provisional until confirmed by the client.)
+ * ============================================================
+ */
+:root {
+  /* Brand */
+  --brand-green: #1b6b2f;        /* primary green (deep): nav bar, primary buttons */
+  --brand-green-bright: #2e8b3e; /* hover states, accents */
+  --brand-white: #ffffff;
+  --brand-cream: #f3e9d2;        /* logo banner cream */
+  --brand-gold: #c9a04a;         /* thin borders / details only */
+
+  /* Text */
+  --text: #111111;
+  --text-muted: #6b6b6b;
+
+  /* Admin (modern) palette */
+  --admin-bg: #f4f5f3;          /* page background */
+  --admin-border: #e3e6e2;      /* card borders */
+  --admin-topbar: #0c1811;      /* top bar */
+  --admin-sidebar: #10201a;     /* side menu */
+  --admin-flyout: #172b22;      /* pop-out submenus */
+  --admin-sidebar-text: #c5d1ca;
+
+  /* WordPress admin palette (row-action links, notices) */
+  --wp-bg: #f0f0f1;        /* page background */
+  --wp-text: #1d2327;
+  --wp-text-muted: #646970;
+  --wp-border: #c3c4c7;
+  --wp-input-border: #8c8f94;
+  --wp-link: #2271b1;
+  --wp-link-hover: #135e96;
+  --wp-menu: #1d2327;       /* admin bar / side menu */
+  --wp-error: #d63638;
+  --wp-success: #00a32a;
+  --wp-warning: #dba617;
+
+  /* Fonts (populated by next/font in app/layout.tsx) */
+  --font-headline: var(--font-source-serif), Georgia, "Times New Roman", serif;
+  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* WordPress admin uses the OS system font stack */
+  --font-admin: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell,
+    "Helvetica Neue", sans-serif;
+}
+
+/* Expose the variables to Tailwind as utilities: bg-brand-green, text-muted, font-headline, ... */
+@theme inline {
+  --color-brand-green: var(--brand-green);
+  --color-brand-green-bright: var(--brand-green-bright);
+  --color-brand-white: var(--brand-white);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-gold: var(--brand-gold);
+  --color-ink: var(--text);
+  --color-muted: var(--text-muted);
+
+  --color-admin-bg: var(--admin-bg);
+  --color-admin-border: var(--admin-border);
+  --color-admin-topbar: var(--admin-topbar);
+  --color-admin-sidebar: var(--admin-sidebar);
+  --color-admin-flyout: var(--admin-flyout);
+  --color-admin-sidebar-text: var(--admin-sidebar-text);
+
+  --color-wp-bg: var(--wp-bg);
+  --color-wp-text: var(--wp-text);
+  --color-wp-muted: var(--wp-text-muted);
+  --color-wp-border: var(--wp-border);
+  --color-wp-input: var(--wp-input-border);
+  --color-wp-link: var(--wp-link);
+  --color-wp-link-hover: var(--wp-link-hover);
+  --color-wp-menu: var(--wp-menu);
+  --color-wp-error: var(--wp-error);
+  --color-wp-success: var(--wp-success);
+  --color-wp-warning: var(--wp-warning);
+
+  --font-headline: var(--font-headline);
+  --font-sans: var(--font-body);
+  --font-admin: var(--font-admin);
+}
+
+html {
+  color: var(--text);
+  background: var(--brand-white);
+}
+
+body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Text inside admin Help panels */
+.prose-admin p + p,
+.prose-admin p + ul,
+.prose-admin ul + p {
+  margin-top: 0.75rem;
+}
+.prose-admin ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-admin li + li {
+  margin-top: 0.25rem;
+}
+.prose-admin strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* ============================================================
+ *  Post content: shared by the editor, preview and (Phase 7) article pages
+ * ============================================================ */
+.post-content {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.post-content > * + * {
+  margin-top: 1em;
+}
+.post-content h2,
+.post-content h3,
+.post-content h4 {
+  font-family: var(--font-headline);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1.5em;
+}
+.post-content h2 {
+  font-size: 1.6em;
+}
+.post-content h3 {
+  font-size: 1.3em;
+}
+.post-content h4 {
+  font-size: 1.1em;
+}
+.post-content a {
+  color: var(--brand-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.post-content ul {
+  list-style: disc;
+  padding-left: 1.5em;
+}
+.post-content ol {
+  list-style: decimal;
+  padding-left: 1.5em;
+}
+.post-content li + li {
+  margin-top: 0.35em;
+}
+.post-content li > p {
+  margin: 0;
+}
+.post-content blockquote {
+  border-left: 4px solid var(--brand-gold);
+  padding: 0.25em 0 0.25em 1em;
+  font-family: var(--font-headline);
+  font-size: 1.15em;
+  font-style: italic;
+  color: #333;
+}
+.post-content hr {
+  border: 0;
+  border-top: 1px solid #ddd;
+  margin: 2em 0;
+}
+.post-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+.post-content div[data-youtube-video] iframe {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 6px;
+}
+
+/* Editor-only bits */
+.post-content.ProseMirror {
+  outline: none;
+}
+.post-content.ProseMirror p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: #9ca3af;
+  pointer-events: none;
+}
+.post-content.ProseMirror img.ProseMirror-selectednode,
+.post-content.ProseMirror div[data-youtube-video].ProseMirror-selectednode {
+  outline: 3px solid var(--brand-green);
+  outline-offset: 2px;
+}
+
+/* ───────── Public site ───────── */
+.ticker-track {
+  animation: ticker 40s linear infinite;
+}
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker {
+    overflow-x: auto;
+  }
+  .ticker-track {
+    animation: none;
+  }
+}
