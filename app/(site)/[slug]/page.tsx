@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { cldUrl } from "@/lib/cloudinary-url";
 import { getArticle, getLatest, getRelated, getStaticPage, textSnippet } from "@/lib/public/queries";
+import { getDefaultPage } from "@/lib/public/default-pages";
+import { getSettings } from "@/lib/settings/get";
 import { siteConfig } from "@/lib/site";
 import { ArticleView } from "@/components/site/ArticleView";
 
@@ -12,9 +14,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = await getArticle(slug);
   if (post) {
     const description = post.seo.metaDescription || post.excerpt || textSnippet(post.content, 160);
+    const share = (await getSettings()).seo.shareImage.url;
     const image = post.image
       ? cldUrl(post.image.url, "w_1200,h_630,c_fill,g_auto,f_jpg,q_auto")
-      : new URL(siteConfig.logo, siteConfig.url).toString();
+      : share
+        ? cldUrl(share, "w_1200,h_630,c_fill,g_auto,f_jpg,q_auto")
+        : new URL(siteConfig.logo, siteConfig.url).toString();
     return {
       title: { absolute: post.seo.metaTitle || `${post.title} | ${siteConfig.name}` },
       description,
@@ -35,13 +40,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       twitter: { card: "summary_large_image", title: post.seo.metaTitle || post.title, description, images: [image] },
     };
   }
-  const page = await getStaticPage(slug);
-  if (page)
+  const page = (await getStaticPage(slug)) ?? getDefaultPage(slug, await getSettings());
+  if (page) {
+    const description = page.seo?.metaDescription || textSnippet(page.content, 160);
     return {
-      title: page.title,
-      description: textSnippet(page.content, 160),
+      title: page.seo?.metaTitle ? { absolute: page.seo.metaTitle } : page.title,
+      description,
       alternates: { canonical: `/${page.slug}` },
+      openGraph: {
+        type: "website",
+        siteName: siteConfig.name,
+        title: page.seo?.metaTitle || page.title,
+        description,
+        url: `/${page.slug}`,
+      },
     };
+  }
   return { title: "Page not found" };
 }
 
@@ -53,8 +67,8 @@ export default async function SlugPage({ params }: Props) {
     return <ArticleView post={post} related={related} latest={latest.filter((p) => p.id !== post.id).slice(0, 7)} />;
   }
 
-  // Static pages (About, Contact, Advertise…) share the same short addresses.
-  const page = await getStaticPage(slug);
+  // Static pages (About Us, …) share the same short addresses: a page published in the admin wins, else a built-in one.
+  const page = (await getStaticPage(slug)) ?? getDefaultPage(slug, await getSettings());
   if (!page) notFound();
   return (
     <article className="mx-auto max-w-3xl px-4 py-10">

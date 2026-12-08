@@ -5,7 +5,7 @@ import { dbConnect } from "@/lib/db";
 import { can } from "@/lib/auth/roles";
 import type { SessionUser } from "@/lib/auth/session";
 import { canEditPost } from "@/lib/posts/permissions";
-import { uniqueSlug } from "@/lib/posts/slug";
+import { uniquePublicSlug } from "@/lib/posts/slug";
 import type { ActionResult, SavedPost } from "@/lib/posts/types";
 import { plainText, sanitizePostHtml } from "@/lib/sanitize";
 import { Post, type PostStatus } from "@/models";
@@ -80,7 +80,7 @@ export async function savePostAs(user: SessionUser, input: unknown): Promise<Act
 
   const doc = {
     title: title || "(no title)",
-    slug: await uniqueSlug(Post, data.slug || title, existing?._id, "untitled"),
+    slug: await uniquePublicSlug(data.slug || title, { post: existing?._id }, "untitled"),
     content: sanitizePostHtml(data.content),
     excerpt: plainText(data.excerpt).slice(0, 1000),
     featuredImage: data.featuredImage

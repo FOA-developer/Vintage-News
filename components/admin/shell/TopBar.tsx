@@ -64,7 +64,7 @@ function TopSearch() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Form action="/admin/posts" role="search" className="relative mr-1 hidden md:block">
+      <Form action="/admin/posts" role="search" aria-label="Search all posts" className="relative mr-1 hidden md:block">
         <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-white/50" />
         <input
           type="search"
@@ -162,16 +162,16 @@ function ProfileMenu({ user }: { user: SessionUser }) {
         onClick={() => setOpen((o) => !o)}
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label={`Account menu for ${user.name}`}
+        aria-label={`Howdy, ${user.name.split(" ")[0]}: account menu`}
         className="flex h-11 items-center gap-2 rounded-lg px-1.5 transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-white/70 sm:px-2"
       >
         <span className="hidden text-sm text-white/85 lg:inline">Howdy, {user.name.split(" ")[0]}</span>
-        <Avatar name={user.name} size={32} />
+        <Avatar name={user.name} url={user.avatarUrl} size={32} />
       </button>
       {open && (
         <div role="menu" className={`${menuPanel} w-72`}>
           <div className="flex items-center gap-3 border-b border-admin-border px-4 pt-2 pb-3.5">
-            <Avatar name={user.name} size={44} />
+            <Avatar name={user.name} url={user.avatarUrl} size={44} />
             <div className="min-w-0">
               <p className="truncate font-semibold">{user.name}</p>
               <p className="truncate text-[13px] text-muted">{user.email}</p>

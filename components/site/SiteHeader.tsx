@@ -1,10 +1,11 @@
 import { getBreakingNews, getNavigation } from "@/lib/public/queries";
+import { getSettings } from "@/lib/settings/get";
 import { BreakingTicker } from "./BreakingTicker";
 import { NavBar } from "./NavBar";
 
 /** One sticky bar: menu button, logo, sections, search. Then the breaking-news ticker. */
 export async function SiteHeader() {
-  const [nav, breaking] = await Promise.all([getNavigation(), getBreakingNews()]);
+  const [nav, breaking, settings] = await Promise.all([getNavigation(), getBreakingNews(), getSettings()]);
   return (
     <>
       <a
@@ -13,7 +14,7 @@ export async function SiteHeader() {
       >
         Skip to content
       </a>
-      <NavBar main={nav.main} more={nav.more} />
+      <NavBar main={nav.main} more={nav.more} social={settings.social} />
       <BreakingTicker posts={breaking} />
     </>
   );

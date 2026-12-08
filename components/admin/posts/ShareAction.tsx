@@ -43,22 +43,49 @@ export function ShareAction({ title, url, className }: { title: string; url: str
 
   return (
     <span ref={ref} className="relative inline-block">
-      <button type="button" onClick={() => void onClick()} aria-haspopup="menu" aria-expanded={open} className={className}>
+      <button
+        type="button"
+        onClick={() => void onClick()}
+        aria-haspopup="menu"
+        aria-expanded={open}
+        className={className}
+      >
         Share
       </button>
       {open && (
-        <span role="menu" className="absolute top-full left-0 z-40 mt-1 block w-56 overflow-hidden rounded-xl border border-admin-border bg-white py-1.5 shadow-xl">
+        <span
+          role="menu"
+          className="absolute top-full left-0 z-40 mt-1 block w-56 overflow-hidden rounded-xl border border-admin-border bg-white py-1.5 shadow-xl"
+        >
           <button type="button" role="menuitem" onClick={() => void copy()} className={item}>
             {copied ? <Check className="size-4 text-wp-success" /> : <Copy className="size-4 text-muted" />}
             {copied ? "Link copied!" : "Copy link"}
           </button>
-          <a role="menuitem" className={item} target="_blank" rel="noopener noreferrer" href={`https://wa.me/?text=${text}%20${u}`}>
+          <a
+            role="menuitem"
+            className={item}
+            target="_blank"
+            rel="noopener noreferrer"
+            href={`https://wa.me/?text=${text}%20${u}`}
+          >
             <span className="size-4 rounded-full bg-[#25D366]" aria-hidden="true" /> WhatsApp
           </a>
-          <a role="menuitem" className={item} target="_blank" rel="noopener noreferrer" href={`https://www.facebook.com/sharer/sharer.php?u=${u}`}>
+          <a
+            role="menuitem"
+            className={item}
+            target="_blank"
+            rel="noopener noreferrer"
+            href={`https://www.facebook.com/sharer/sharer.php?u=${u}`}
+          >
             <span className="size-4 rounded-full bg-[#1877F2]" aria-hidden="true" /> Facebook
           </a>
-          <a role="menuitem" className={item} target="_blank" rel="noopener noreferrer" href={`https://x.com/intent/post?text=${text}&url=${u}`}>
+          <a
+            role="menuitem"
+            className={item}
+            target="_blank"
+            rel="noopener noreferrer"
+            href={`https://x.com/intent/post?text=${text}&url=${u}`}
+          >
             <span className="size-4 rounded-full bg-black" aria-hidden="true" /> X (Twitter)
           </a>
         </span>

@@ -37,7 +37,11 @@ export function AdminShell({ user, initialFolded, children }: Props) {
       <TopBar user={user} drawerOpen={drawerOpen} onOpenDrawer={openDrawer} />
       <div className="flex">
         <Sidebar menu={menu} folded={folded} onToggleFold={toggleFold} />
-        <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 pt-4 pb-28 outline-none sm:px-6 md:pb-12 lg:px-8 lg:pt-5">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="min-w-0 flex-1 px-4 pt-4 pb-28 outline-none sm:px-6 md:pb-12 lg:px-8 lg:pt-5"
+        >
           {children}
         </main>
       </div>

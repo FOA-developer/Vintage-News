@@ -6,8 +6,16 @@ import { PostsList, PostsScreenOptions } from "@/components/admin/posts/PostsLis
 import { btnSecondary } from "@/components/admin/ui/styles";
 import { can } from "@/lib/auth/roles";
 import { requireUser } from "@/lib/auth/session";
-import { getCategoryOptions, getPostMonths, getStatusCounts, listPosts, LIST_VIEWS, MAX_PER_PAGE } from "@/lib/posts/queries";
+import {
+  getCategoryOptions,
+  getPostMonths,
+  getStatusCounts,
+  listPosts,
+  LIST_VIEWS,
+  MAX_PER_PAGE,
+} from "@/lib/posts/queries";
 import { getTermForEdit } from "@/lib/terms/queries";
+import { getUserForEdit } from "@/lib/users/queries";
 import { POSTS_PER_PAGE_COOKIE, type ListView } from "@/lib/posts/types";
 
 export const metadata: Metadata = { title: "Posts" };
@@ -20,8 +28,9 @@ const help = [
     title: "Overview",
     content: (
       <p>
-        This screen lists all your posts. Use the status buttons at the top (All, Published, Drafts…) to narrow the list,
-        or search by title. Choose which columns appear and how many posts per page in <strong>Screen Options</strong>.
+        This screen lists all your posts. Use the status buttons at the top (All, Published, Drafts…) to narrow the
+        list, or search by title. Choose which columns appear and how many posts per page in{" "}
+        <strong>Screen Options</strong>.
       </p>
     ),
   },
@@ -30,16 +39,16 @@ const help = [
     content: (
       <ul>
         <li>
-          <strong>Edit</strong> opens the full editor. <strong>Quick Edit</strong> changes the title, slug, date, status,
-          categories and tags right here.
+          <strong>Edit</strong> opens the full editor. <strong>Quick Edit</strong> changes the title, slug, date,
+          status, categories and tags right here.
         </li>
         <li>
-          <strong>Trash</strong> moves a post to the Trash (you can <strong>Undo</strong>). From the Trash you can restore it
-          or delete it permanently.
+          <strong>Trash</strong> moves a post to the Trash (you can <strong>Undo</strong>). From the Trash you can
+          restore it or delete it permanently.
         </li>
         <li>
-          <strong>View</strong> opens the live post. <strong>Share</strong> sends the link to WhatsApp, Facebook or X (on a
-          phone it opens your share menu).
+          <strong>View</strong> opens the live post. <strong>Share</strong> sends the link to WhatsApp, Facebook or X
+          (on a phone it opens your share menu).
         </li>
       </ul>
     ),
@@ -48,9 +57,9 @@ const help = [
     title: "Bulk Actions",
     content: (
       <p>
-        Tick several posts, choose <strong>Edit</strong> or <strong>Move to Trash</strong> from <strong>Bulk actions</strong>{" "}
-        and tap <strong>Apply</strong>. Bulk Edit can change the status, add categories or tags, and mark posts as Featured
-        or Breaking.
+        Tick several posts, choose <strong>Edit</strong> or <strong>Move to Trash</strong> from{" "}
+        <strong>Bulk actions</strong> and tap <strong>Apply</strong>. Bulk Edit can change the status, add categories or
+        tags, and mark posts as Featured or Breaking.
       </p>
     ),
   },
@@ -58,8 +67,8 @@ const help = [
     title: "Search",
     content: (
       <p>
-        Search matches whole words in post titles, e.g. <strong>budget</strong> finds “2027 Budget passed”. Combine it with
-        the date and category filters.
+        Search matches whole words in post titles, e.g. <strong>budget</strong> finds “2027 Budget passed”. Combine it
+        with the date and category filters.
       </p>
     ),
   },
@@ -82,13 +91,15 @@ export default async function PostsPage({ searchParams }: Props) {
   const cat = one(sp.cat) || undefined;
   const tag = one(sp.tag) || undefined;
   const month = one(sp.m) || undefined;
+  const author = (canEditOthers && one(sp.author)) || undefined;
 
-  const [list, counts, months, categories, tagTerm] = await Promise.all([
-    listPosts(user, { view, search, category: cat, tag, month, page, perPage }),
+  const [list, counts, months, categories, tagTerm, authorUser] = await Promise.all([
+    listPosts(user, { view, search, category: cat, tag, author, month, page, perPage }),
     getStatusCounts(user),
     getPostMonths(user),
     getCategoryOptions(),
     tag ? getTermForEdit("tag", tag) : null,
+    author ? getUserForEdit(author) : null,
   ]);
 
   const ids = one(sp.ids);
@@ -111,7 +122,7 @@ export default async function PostsPage({ searchParams }: Props) {
         total={list.total}
         totalPages={list.totalPages}
         page={page}
-        query={{ view, s: search, cat, tag, m: month }}
+        query={{ view, s: search, cat, tag, m: month, author }}
         counts={counts}
         months={months}
         categories={categories}
@@ -119,6 +130,7 @@ export default async function PostsPage({ searchParams }: Props) {
         canPublish={can(user.role, "publish_posts")}
         trashedIds={trashedIds}
         tagName={tagTerm?.name}
+        authorName={authorUser?.name}
       />
     </AdminPage>
   );

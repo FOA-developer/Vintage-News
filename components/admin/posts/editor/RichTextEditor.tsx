@@ -36,7 +36,12 @@ export function RichTextEditor({ initialContent, onChange, canUpload }: Props) {
         heading: { levels: [2, 3, 4] },
         code: false,
         codeBlock: false,
-        link: { openOnClick: false, autolink: true, defaultProtocol: "https", HTMLAttributes: { rel: null, target: null } },
+        link: {
+          openOnClick: false,
+          autolink: true,
+          defaultProtocol: "https",
+          HTMLAttributes: { rel: null, target: null },
+        },
       }),
       Image.configure({ inline: false }),
       Youtube.configure({ nocookie: true, width: 640, height: 360, modestBranding: true, rel: 0 }),
@@ -56,7 +61,11 @@ export function RichTextEditor({ initialContent, onChange, canUpload }: Props) {
 
   return (
     <div className="rounded-xl border border-admin-border bg-white shadow-[0_1px_2px_rgba(16,32,26,0.04)]">
-      {editor ? <Toolbar editor={editor} canUpload={canUpload} /> : <div className="h-[57px] border-b border-admin-border" />}
+      {editor ? (
+        <Toolbar editor={editor} canUpload={canUpload} />
+      ) : (
+        <div className="h-[57px] border-b border-admin-border" />
+      )}
       <EditorContent editor={editor} />
     </div>
   );
@@ -90,7 +99,10 @@ function Toolbar({ editor, canUpload }: { editor: Editor; canUpload: boolean }) 
 
   const setBlock = (v: string) => {
     if (v === "p") chain().setParagraph().run();
-    else chain().setHeading({ level: Number(v.slice(1)) as 2 | 3 | 4 }).run();
+    else
+      chain()
+        .setHeading({ level: Number(v.slice(1)) as 2 | 3 | 4 })
+        .run();
   };
 
   return (
@@ -107,7 +119,7 @@ function Toolbar({ editor, canUpload }: { editor: Editor; canUpload: boolean }) 
           id="block-type"
           value={s.block}
           onChange={(e) => setBlock(e.target.value)}
-          className="mr-1 h-11 shrink-0 rounded-lg border border-zinc-200 bg-white pr-7 pl-2.5 text-[15px] outline-none focus:border-brand-green sm:h-10 sm:text-sm"
+          className="mr-1 h-11 shrink-0 rounded-lg border border-zinc-200 bg-white pr-7 pl-2.5 text-base outline-none focus:border-brand-green sm:h-10 sm:text-sm"
         >
           <option value="p">Paragraph</option>
           <option value="h2">Heading 2</option>
@@ -116,11 +128,26 @@ function Toolbar({ editor, canUpload }: { editor: Editor; canUpload: boolean }) 
         </select>
         <Btn label="Bold" active={s.bold} onClick={() => chain().toggleBold().run()} icon={<Bold />} />
         <Btn label="Italic" active={s.italic} onClick={() => chain().toggleItalic().run()} icon={<Italic />} />
-        <Btn label="Underline" active={s.underline} onClick={() => chain().toggleUnderline().run()} icon={<UnderlineIcon />} />
-        <Btn label="Strikethrough" active={s.strike} onClick={() => chain().toggleStrike().run()} icon={<Strikethrough />} />
+        <Btn
+          label="Underline"
+          active={s.underline}
+          onClick={() => chain().toggleUnderline().run()}
+          icon={<UnderlineIcon />}
+        />
+        <Btn
+          label="Strikethrough"
+          active={s.strike}
+          onClick={() => chain().toggleStrike().run()}
+          icon={<Strikethrough />}
+        />
         <Sep />
         <Btn label="Bulleted list" active={s.bullet} onClick={() => chain().toggleBulletList().run()} icon={<List />} />
-        <Btn label="Numbered list" active={s.ordered} onClick={() => chain().toggleOrderedList().run()} icon={<ListOrdered />} />
+        <Btn
+          label="Numbered list"
+          active={s.ordered}
+          onClick={() => chain().toggleOrderedList().run()}
+          icon={<ListOrdered />}
+        />
         <Btn label="Quote" active={s.quote} onClick={() => chain().toggleBlockquote().run()} icon={<Quote />} />
         <Btn label="Divider line" onClick={() => chain().setHorizontalRule().run()} icon={<Minus />} />
         <Sep />
@@ -268,7 +295,12 @@ function LinkDialog({ editor, onClose }: { editor: Editor; onClose: () => void }
           </div>
         )}
         <label className="flex min-h-10 cursor-pointer items-center gap-2.5 text-sm">
-          <input type="checkbox" checked={newTab} onChange={(e) => setNewTab(e.target.checked)} className="size-[18px] accent-brand-green" />
+          <input
+            type="checkbox"
+            checked={newTab}
+            onChange={(e) => setNewTab(e.target.checked)}
+            className="size-[18px] accent-brand-green"
+          />
           Open in a new tab
         </label>
       </form>
@@ -323,7 +355,11 @@ function VideoDialog({ editor, onClose }: { editor: Editor; onClose: () => void 
           placeholder="https://youtu.be/…"
           className={input}
         />
-        {error ? <p className="mt-1.5 text-[13px] text-red-700">{error}</p> : <p className={helpText}>Paste a link to a YouTube video or Short.</p>}
+        {error ? (
+          <p className="mt-1.5 text-[13px] text-red-700">{error}</p>
+        ) : (
+          <p className={helpText}>Paste a link to a YouTube video or Short.</p>
+        )}
       </form>
     </Modal>
   );

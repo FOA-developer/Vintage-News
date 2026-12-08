@@ -16,18 +16,17 @@ export const siteConfig = {
    */
   showAds: false,
 
-  /**
-   * Main menu: category slugs in order. Any other categories go under "More".
-   * Categories that don't exist yet are skipped.
+  /*
+   * The values below are only the starting defaults. The client changes them in the admin:
+   * Settings (tagline, contact, social links, menu, homepage sections) and SEO.
    */
+
+  /** Main menu: category slugs in order. Any other categories go under "More". */
   mainNav: ["national", "politics", "business", "opinion", "entertainment", "sports", "columns"],
   /** Category blocks on the homepage, in order. */
   homeSections: ["national", "politics", "business", "sports", "entertainment", "opinion", "metro", "world"],
 
-  /**
-   * Social accounts. Leave a link empty ("") and its icon/button is hidden everywhere.
-   * The client has none yet; paste the full URL here when one is created.
-   */
+  /** Social accounts (none yet). An empty link hides its icon/banner. */
   social: {
     facebook: "",
     x: "",
@@ -36,12 +35,10 @@ export const siteConfig = {
     whatsappChannel: "",
     telegram: "",
   },
-  /** Contact details shown in the footer. Leave address empty to hide it. */
+  /** Contact details shown in the footer and on About Us. Empty fields are hidden. */
   contact: {
     address: "",
     phone: "0907 144 1204",
-    /** International form for tap-to-call links. */
-    phoneIntl: "+2349071441204",
     email: "immaculateenitan2@gmail.com",
   },
 } as const;

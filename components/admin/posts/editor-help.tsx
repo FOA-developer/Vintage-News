@@ -42,7 +42,10 @@ export const editorHelp: HelpTab[] = [
     title: "Saving & safety",
     content: (
       <>
-        <p>Drafts are saved automatically every 30 seconds. A copy of your work is also kept on this device, so a dropped connection won&apos;t lose your writing.</p>
+        <p>
+          Drafts are saved automatically every 30 seconds. A copy of your work is also kept on this device, so a dropped
+          connection won&apos;t lose your writing.
+        </p>
         <p>If you try to leave with unsaved changes, you&apos;ll be asked to confirm.</p>
       </>
     ),

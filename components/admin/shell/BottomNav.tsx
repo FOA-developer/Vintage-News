@@ -12,8 +12,9 @@ import type { SessionUser } from "@/lib/auth/session";
  */
 export function BottomNav({ user, onOpenMenu }: { user: SessionUser; onOpenMenu: () => void }) {
   const pathname = usePathname();
-  // The post editor has its own sticky Save/Publish bar on phones.
-  if (pathname === "/admin/posts/new" || /^\/admin\/posts\/[^/]+\/edit$/.test(pathname)) return null;
+  // The post/page editors and the Settings/SEO screens have their own sticky Save bar on phones.
+  if (/^\/admin\/(posts|pages)\/(new|[^/]+\/edit)$/.test(pathname)) return null;
+  if (pathname === "/admin/settings" || pathname === "/admin/seo") return null;
   const isDashboard = pathname === "/admin";
   const isPosts = pathname.startsWith("/admin/posts") && pathname !== "/admin/posts/new";
   const isMedia = pathname.startsWith("/admin/media");

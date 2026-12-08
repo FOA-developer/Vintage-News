@@ -7,7 +7,7 @@ import { can } from "@/lib/auth/roles";
 import { requireUser, type SessionUser } from "@/lib/auth/session";
 import { canDeletePost, canEditPost } from "@/lib/posts/permissions";
 import { getCategoryOptions } from "@/lib/posts/queries";
-import { uniqueSlug } from "@/lib/posts/slug";
+import { uniquePublicSlug, uniqueSlug } from "@/lib/posts/slug";
 import type { ActionResult, CategoryOption, TermRef } from "@/lib/posts/types";
 import { plainText, sanitizePostHtml } from "@/lib/sanitize";
 import { slugify } from "@/lib/slugify";
@@ -58,7 +58,7 @@ export async function quickEditPost(input: z.infer<typeof quickEditSchema>): Pro
     {
       $set: {
         title: plainText(data.title) || "(no title)",
-        slug: await uniqueSlug(Post, data.slug || data.title, post._id),
+        slug: await uniquePublicSlug(data.slug || data.title, { post: post._id }),
         status,
         publishedAt,
         categories: await validCategoryIds(data.categories),
@@ -229,7 +229,7 @@ export async function quickDraft(input: z.infer<typeof quickDraftSchema>): Promi
   );
   const post = await Post.create({
     title: title || "(no title)",
-    slug: await uniqueSlug(Post, title, undefined, "untitled"),
+    slug: await uniquePublicSlug(title, {}, "untitled"),
     content,
     status: "draft",
     author: new Types.ObjectId(user.id),

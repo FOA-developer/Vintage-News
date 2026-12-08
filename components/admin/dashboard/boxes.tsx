@@ -240,7 +240,10 @@ export function QuickDraftBox({ data }: { data: DashboardData }) {
         <div className="mt-5 border-t border-admin-border pt-4">
           <div className="mb-1 flex items-center justify-between">
             <h3 className="text-[13px] font-semibold tracking-wide text-muted uppercase">Your recent drafts</h3>
-            <Link href="/admin/posts?post_status=draft" className={`${wpLink} text-[13.5px]`}>
+            <Link
+              href="/admin/posts?post_status=draft"
+              className={`${wpLink} inline-flex min-h-10 items-center text-[13.5px]`}
+            >
               View all drafts
             </Link>
           </div>

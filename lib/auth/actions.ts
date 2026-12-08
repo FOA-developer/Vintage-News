@@ -1,11 +1,11 @@
 "use server";
 
-import crypto from "node:crypto";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { dbConnect } from "@/lib/db";
 import { hashPassword, verifyPassword, PASSWORD_MAX_BYTES, PASSWORD_MIN } from "@/lib/auth/password";
 import { safeAdminRedirect } from "@/lib/auth/redirect";
+import { createResetLink } from "@/lib/auth/reset-link";
 import { hashToken } from "@/lib/auth/reset-token";
 import { createSession, destroySession } from "@/lib/auth/session";
 import { sendMail } from "@/lib/mail";
@@ -115,16 +115,8 @@ export async function lostPasswordAction(_prev: FormState, formData: FormData): 
 
     const user = await User.findOne({ email }).select("name email").lean();
     if (user) {
-      // One active link per user: replace any older ones.
-      await PasswordResetToken.deleteMany({ user: user._id });
-      const token = crypto.randomBytes(32).toString("base64url");
-      await PasswordResetToken.create({
-        user: user._id,
-        tokenHash: hashToken(token),
-        expiresAt: new Date(Date.now() + RESET_TOKEN_TTL_MS),
-      });
-
-      const link = `${siteConfig.url}/admin/reset-password?token=${token}`;
+      // One active link per user: replaces any older ones.
+      const link = await createResetLink(user._id, RESET_TOKEN_TTL_MS);
       try {
         await sendMail({
           to: user.email,

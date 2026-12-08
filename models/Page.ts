@@ -8,6 +8,11 @@ const PageSchema = new Schema(
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true },
     content: { type: String, default: "" },
     status: { type: String, enum: PAGE_STATUSES, default: "draft", required: true },
+    author: { type: Schema.Types.ObjectId, ref: "User" },
+    seo: {
+      metaTitle: { type: String, default: "", maxlength: 200 },
+      metaDescription: { type: String, default: "", maxlength: 400 },
+    },
   },
   { timestamps: true },
 );

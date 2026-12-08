@@ -41,21 +41,34 @@ export const TelegramIcon = ({ className }: IconProps) => (
   </svg>
 );
 
-/** Only accounts with a link in lib/site.ts are shown. */
-export const SOCIAL_LINKS = [
-  { name: "Facebook", href: siteConfig.social.facebook as string, Icon: FacebookIcon },
-  { name: "X (Twitter)", href: siteConfig.social.x as string, Icon: XIcon },
-  { name: "Instagram", href: siteConfig.social.instagram as string, Icon: InstagramIcon },
-  { name: "YouTube", href: siteConfig.social.youtube as string, Icon: YoutubeIcon },
-].filter((l) => l.href);
+export type SocialSettings = { facebook: string; x: string; instagram: string; youtube: string };
 
-export const hasSocialLinks = SOCIAL_LINKS.length > 0;
+/** Accounts with a link (Settings → Social media); empty ones are hidden. */
+export function socialLinks(social: SocialSettings) {
+  return [
+    { name: "Facebook", href: social.facebook, Icon: FacebookIcon },
+    { name: "X (Twitter)", href: social.x, Icon: XIcon },
+    { name: "Instagram", href: social.instagram, Icon: InstagramIcon },
+    { name: "YouTube", href: social.youtube, Icon: YoutubeIcon },
+  ].filter((l) => l.href);
+}
 
-export function SocialLinks({ className = "", itemClassName = "" }: { className?: string; itemClassName?: string }) {
-  if (!hasSocialLinks) return null;
+export const hasSocialLinks = (social: SocialSettings) => socialLinks(social).length > 0;
+
+export function SocialLinks({
+  social,
+  className = "",
+  itemClassName = "",
+}: {
+  social: SocialSettings;
+  className?: string;
+  itemClassName?: string;
+}) {
+  const links = socialLinks(social);
+  if (!links.length) return null;
   return (
     <ul className={`flex items-center ${className}`}>
-      {SOCIAL_LINKS.map(({ name, href, Icon }) => (
+      {links.map(({ name, href, Icon }) => (
         <li key={name}>
           <a
             href={href}

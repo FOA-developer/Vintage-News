@@ -9,13 +9,13 @@ import type { NavCategory } from "@/lib/public/types";
 import { termPath } from "@/lib/terms/types";
 import { BrandLogo } from "@/components/BrandLogo";
 import { useDismiss } from "@/components/admin/shell/use-dismiss";
-import { hasSocialLinks, SocialLinks } from "./SocialIcons";
+import { hasSocialLinks, SocialLinks, type SocialSettings } from "./SocialIcons";
 
 /**
  * The site header: one sticky green bar with the menu button, logo, sections and search.
  * The menu button (every screen size) opens a drawer with every section and a search box.
  */
-export function NavBar({ main, more }: { main: NavCategory[]; more: NavCategory[] }) {
+export function NavBar({ main, more, social }: { main: NavCategory[]; more: NavCategory[]; social: SocialSettings }) {
   const pathname = usePathname();
   const [drawer, setDrawer] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -207,10 +207,11 @@ export function NavBar({ main, more }: { main: NavCategory[]; more: NavCategory[
               </li>
             ))}
           </ul>
-          {hasSocialLinks && (
+          {hasSocialLinks(social) && (
             <div className="border-t border-zinc-200 p-4">
               <p className="mb-2 text-[12px] font-semibold tracking-wider text-muted uppercase">Follow us</p>
               <SocialLinks
+                social={social}
                 className="gap-1"
                 itemClassName="inline-flex size-11 items-center justify-center rounded-full bg-zinc-100 text-ink hover:bg-brand-green hover:text-white"
               />

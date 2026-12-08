@@ -8,3 +8,4 @@ export { Page, PAGE_STATUSES, type PageDoc } from "./Page";
 export { PasswordResetToken } from "./PasswordResetToken";
 export { RateLimit } from "./RateLimit";
 export { Subscriber, type SubscriberDoc } from "./Subscriber";
+export { Settings, type SettingsDoc } from "./Settings";

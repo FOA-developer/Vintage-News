@@ -41,7 +41,11 @@ type Props = {
   saving: string | null;
   labels: PublishLabels;
   statusLine: React.ReactNode;
-  onChange: (patch: { status?: "draft" | "pending" | "publish"; visibility?: PostVisibility; publishedAt?: string | null }) => void;
+  onChange: (patch: {
+    status?: "draft" | "pending" | "publish";
+    visibility?: PostVisibility;
+    publishedAt?: string | null;
+  }) => void;
   onSave: () => void;
   onPrimary: () => void;
   onPreview: () => void;

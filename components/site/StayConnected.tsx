@@ -1,10 +1,7 @@
-import { siteConfig } from "@/lib/site";
 import { TelegramIcon, WhatsappIcon } from "./SocialIcons";
 
-/** "Stay connected" banner: WhatsApp channel and Telegram. Hidden until at least one link is set in lib/site.ts. */
-export function StayConnected() {
-  const whatsapp: string = siteConfig.social.whatsappChannel;
-  const telegram: string = siteConfig.social.telegram;
+/** "Stay connected" banner: WhatsApp channel and Telegram. Hidden until a link is set in Settings → Social media. */
+export function StayConnected({ whatsapp, telegram }: { whatsapp: string; telegram: string }) {
   if (!whatsapp && !telegram) return null;
   return (
     <section aria-labelledby="stay-connected" className="overflow-hidden rounded-sm bg-brand-green text-white">

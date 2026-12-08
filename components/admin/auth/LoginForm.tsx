@@ -56,7 +56,7 @@ export function LoginForm({ redirectTo }: { redirectTo?: string }) {
             <input type="checkbox" name="remember" className="size-[18px] rounded accent-brand-green" />
             Remember me
           </label>
-          <Link href="/admin/lost-password" className={textLink}>
+          <Link href="/admin/lost-password" className={`${textLink} inline-flex min-h-11 items-center`}>
             Forgot password?
           </Link>
         </div>

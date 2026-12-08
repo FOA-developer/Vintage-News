@@ -31,7 +31,9 @@ export function CategoryChecklist({
               id={`${idPrefix}-${o.id}`}
               type="checkbox"
               checked={selected.includes(o.id)}
-              onChange={() => onChange(selected.includes(o.id) ? selected.filter((s) => s !== o.id) : [...selected, o.id])}
+              onChange={() =>
+                onChange(selected.includes(o.id) ? selected.filter((s) => s !== o.id) : [...selected, o.id])
+              }
               className="size-[18px] accent-brand-green"
             />
             {o.name}
@@ -62,7 +64,9 @@ export function QuickEdit({
   const [title, setTitle] = useState(post.title === "(no title)" ? "" : post.title);
   const [slug, setSlug] = useState(post.slug);
   const [date, setDate] = useState(toSiteInput(post.publishedAt));
-  const [status, setStatus] = useState<"draft" | "pending" | "publish">(post.status === "trash" ? "draft" : post.status);
+  const [status, setStatus] = useState<"draft" | "pending" | "publish">(
+    post.status === "trash" ? "draft" : post.status,
+  );
   const [cats, setCats] = useState(post.categories.map((c) => c.id));
   const [tags, setTags] = useState(post.tags.map((t) => t.name).join(", "));
   const [busy, setBusy] = useState(false);
@@ -78,7 +82,10 @@ export function QuickEdit({
       publishedAt: fromSiteInput(date),
       status,
       categories: cats,
-      tags: tags.split(",").map((t) => t.trim()).filter(Boolean),
+      tags: tags
+        .split(",")
+        .map((t) => t.trim())
+        .filter(Boolean),
     }).catch(() => ({ ok: false as const, error: "Could not save. Check your connection." }));
     setBusy(false);
     if (!res.ok) return setError(res.error);
@@ -103,7 +110,13 @@ export function QuickEdit({
             <label htmlFor={`${id}-title`} className={label}>
               Title
             </label>
-            <input id={`${id}-title`} autoFocus value={title} onChange={(e) => setTitle(e.target.value)} className={input} />
+            <input
+              id={`${id}-title`}
+              autoFocus
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              className={input}
+            />
           </div>
           <div>
             <label htmlFor={`${id}-slug`} className={label}>
@@ -115,13 +128,24 @@ export function QuickEdit({
             <label htmlFor={`${id}-date`} className={label}>
               Date (WAT)
             </label>
-            <input id={`${id}-date`} type="datetime-local" value={date} onChange={(e) => setDate(e.target.value)} className={input} />
+            <input
+              id={`${id}-date`}
+              type="datetime-local"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className={input}
+            />
           </div>
           <div>
             <label htmlFor={`${id}-status`} className={label}>
               Status
             </label>
-            <select id={`${id}-status`} value={status} onChange={(e) => setStatus(e.target.value as typeof status)} className={`${select} w-full`}>
+            <select
+              id={`${id}-status`}
+              value={status}
+              onChange={(e) => setStatus(e.target.value as typeof status)}
+              className={`${select} w-full`}
+            >
               {(canPublish || post.status === "publish") && <option value="publish">Published</option>}
               <option value="pending">Pending Review</option>
               <option value="draft">Draft</option>
@@ -136,7 +160,13 @@ export function QuickEdit({
           <label htmlFor={`${id}-tags`} className={label}>
             Tags
           </label>
-          <textarea id={`${id}-tags`} rows={5} value={tags} onChange={(e) => setTags(e.target.value)} className={textarea} />
+          <textarea
+            id={`${id}-tags`}
+            rows={5}
+            value={tags}
+            onChange={(e) => setTags(e.target.value)}
+            className={textarea}
+          />
           <p className="mt-1.5 text-[13px] text-muted">Separate tags with commas.</p>
         </div>
       </div>

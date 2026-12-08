@@ -46,14 +46,17 @@ export function ArticleView({ post, related, latest }: { post: ArticleData; rela
           <nav aria-label="Breadcrumb" className="mb-3 text-[13px] text-muted">
             <ol className="flex flex-wrap items-center gap-1">
               <li>
-                <Link href="/" className="hover:text-brand-green">
+                <Link href="/" className="inline-block py-1.5 hover:text-brand-green">
                   Home
                 </Link>
               </li>
               {category && (
                 <li className="flex items-center gap-1">
                   <ChevronRight className="size-3.5" aria-hidden="true" />
-                  <Link href={termPath("category", category.slug)} className="hover:text-brand-green">
+                  <Link
+                    href={termPath("category", category.slug)}
+                    className="inline-block py-1.5 hover:text-brand-green"
+                  >
                     {category.name}
                   </Link>
                 </li>

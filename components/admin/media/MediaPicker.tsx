@@ -163,7 +163,9 @@ function PickerDialog({ open, onClose, onSelect, title, buttonLabel }: Props) {
             void handleFiles(e.dataTransfer.files);
           }}
           className={`flex min-h-64 cursor-pointer flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed px-6 py-10 text-center transition ${
-            dragging ? "border-brand-green bg-brand-green/5" : "border-zinc-300 hover:border-brand-green/60 hover:bg-zinc-50"
+            dragging
+              ? "border-brand-green bg-brand-green/5"
+              : "border-zinc-300 hover:border-brand-green/60 hover:bg-zinc-50"
           }`}
         >
           {progress !== null ? (

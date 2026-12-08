@@ -32,9 +32,7 @@ export function CategoriesBox({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
-  const visible = filter
-    ? options.filter((o) => o.name.toLowerCase().includes(filter.toLowerCase()))
-    : options;
+  const visible = filter ? options.filter((o) => o.name.toLowerCase().includes(filter.toLowerCase())) : options;
   const toggle = (id: string) => onChange(selected.includes(id) ? selected.filter((s) => s !== id) : [...selected, id]);
 
   const add = async () => {
@@ -110,7 +108,12 @@ export function CategoriesBox({
               <label htmlFor="new-cat-parent" className={label}>
                 Parent category
               </label>
-              <select id="new-cat-parent" value={parent} onChange={(e) => setParent(e.target.value)} className={`${select} w-full`}>
+              <select
+                id="new-cat-parent"
+                value={parent}
+                onChange={(e) => setParent(e.target.value)}
+                className={`${select} w-full`}
+              >
                 <option value="">— None —</option>
                 {options.map((o) => (
                   <option key={o.id} value={o.id}>
@@ -326,15 +329,29 @@ export function FeaturedImageBox({
     <Postbox title="Featured image">
       {image ? (
         <div className="space-y-3">
-          <button type="button" onClick={() => canUpload && setPicking(true)} className="block w-full overflow-hidden rounded-lg" aria-label="Replace featured image">
+          <button
+            type="button"
+            onClick={() => canUpload && setPicking(true)}
+            className="block w-full overflow-hidden rounded-lg"
+            aria-label="Replace featured image"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element -- Cloudinary already resizes */}
-            <img src={cldUrl(image.url, "w_640,c_limit,f_auto,q_auto")} alt={image.alt} className="aspect-video w-full bg-zinc-100 object-cover" />
+            <img
+              src={cldUrl(image.url, "w_640,c_limit,f_auto,q_auto")}
+              alt={image.alt}
+              className="aspect-video w-full bg-zinc-100 object-cover"
+            />
           </button>
           <div>
             <label htmlFor="fi-alt" className={label}>
               Alt text
             </label>
-            <input id="fi-alt" value={image.alt} onChange={(e) => onChange({ ...image, alt: e.target.value })} className={input} />
+            <input
+              id="fi-alt"
+              value={image.alt}
+              onChange={(e) => onChange({ ...image, alt: e.target.value })}
+              className={input}
+            />
             <p className={helpText}>Describe the photo for people who can&apos;t see it.</p>
           </div>
           <div className="flex flex-wrap gap-2">
@@ -469,7 +486,17 @@ export function SeoBox({
 
 // ───────────────────────────── Options ─────────────────────────────
 
-function Switch({ checked, onChange, title, description }: { checked: boolean; onChange: (v: boolean) => void; title: string; description: string }) {
+function Switch({
+  checked,
+  onChange,
+  title,
+  description,
+}: {
+  checked: boolean;
+  onChange: (v: boolean) => void;
+  title: string;
+  description: string;
+}) {
   return (
     <label className="flex cursor-pointer items-start justify-between gap-3 py-1.5">
       <span>
@@ -477,7 +504,13 @@ function Switch({ checked, onChange, title, description }: { checked: boolean; o
         <span className="block text-[13px] text-muted">{description}</span>
       </span>
       <span className="relative mt-0.5 inline-flex shrink-0">
-        <input type="checkbox" role="switch" checked={checked} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+        <input
+          type="checkbox"
+          role="switch"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+          className="peer sr-only"
+        />
         <span className="h-7 w-12 rounded-full bg-zinc-300 transition peer-checked:bg-brand-green peer-focus-visible:ring-4 peer-focus-visible:ring-brand-green/25" />
         <span className="absolute top-1 left-1 size-5 rounded-full bg-white shadow transition peer-checked:translate-x-5" />
       </span>
@@ -497,8 +530,18 @@ export function OptionsBox({
   return (
     <Postbox title="Story options">
       <div className="divide-y divide-admin-border">
-        <Switch checked={featured} onChange={(v) => onChange({ isFeatured: v })} title="Featured story" description="Can appear in the homepage Top News block." />
-        <Switch checked={breaking} onChange={(v) => onChange({ isBreaking: v })} title="Breaking news" description="Shows in the breaking news ticker." />
+        <Switch
+          checked={featured}
+          onChange={(v) => onChange({ isFeatured: v })}
+          title="Featured story"
+          description="Can appear in the homepage Top News block."
+        />
+        <Switch
+          checked={breaking}
+          onChange={(v) => onChange({ isBreaking: v })}
+          title="Breaking news"
+          description="Shows in the breaking news ticker."
+        />
       </div>
     </Postbox>
   );

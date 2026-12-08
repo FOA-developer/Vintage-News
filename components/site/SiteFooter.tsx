@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { getNavigation } from "@/lib/public/queries";
+import { getSettings } from "@/lib/settings/get";
+import { phoneHref } from "@/lib/settings/types";
 import { siteConfig } from "@/lib/site";
 import { termPath } from "@/lib/terms/types";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -11,7 +13,7 @@ const heading = "mb-3 text-[13px] font-bold tracking-[0.12em] text-brand-gold up
 const link = "inline-flex min-h-9 items-center text-[14.5px] text-white/80 hover:text-white hover:underline";
 
 export async function SiteFooter() {
-  const nav = await getNavigation();
+  const [nav, { general, contact, social }] = await Promise.all([getNavigation(), getSettings()]);
   const sections = [...nav.main, ...nav.more];
   return (
     <footer className="mt-12 bg-[#0f3a1b] text-white">
@@ -22,30 +24,35 @@ export async function SiteFooter() {
             <BrandLogo size={64} />
             <span>
               <span className="block font-headline text-xl leading-tight font-bold">{siteConfig.name}</span>
-              <span className="block font-headline text-[14px] text-white/70 italic">{siteConfig.tagline}</span>
+              <span className="block font-headline text-[14px] text-white/70 italic">{general.tagline}</span>
             </span>
           </Link>
           <ul className="mt-5 space-y-2 text-[14px] text-white/80">
-            {siteConfig.contact.address && (
+            {contact.address && (
               <li className="flex gap-2.5">
                 <MapPin className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
-                {siteConfig.contact.address}
+                {contact.address}
               </li>
             )}
-            <li className="flex gap-2.5">
-              <Phone className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
-              <a href={`tel:${siteConfig.contact.phoneIntl}`} className="hover:underline">
-                {siteConfig.contact.phone}
-              </a>
-            </li>
-            <li className="flex gap-2.5">
-              <Mail className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
-              <a href={`mailto:${siteConfig.contact.email}`} className="break-all hover:underline">
-                {siteConfig.contact.email}
-              </a>
-            </li>
+            {contact.phone && (
+              <li className="flex gap-2.5">
+                <Phone className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
+                <a href={`tel:${phoneHref(contact.phone)}`} className="inline-block py-1.5 hover:underline">
+                  {contact.phone}
+                </a>
+              </li>
+            )}
+            {contact.email && (
+              <li className="flex gap-2.5">
+                <Mail className="mt-0.5 size-4 shrink-0 text-brand-gold" aria-hidden="true" />
+                <a href={`mailto:${contact.email}`} className="inline-block py-1.5 break-all hover:underline">
+                  {contact.email}
+                </a>
+              </li>
+            )}
           </ul>
           <SocialLinks
+            social={social}
             className="mt-5 gap-2"
             itemClassName="inline-flex size-10 items-center justify-center rounded-full bg-white/10 hover:bg-brand-gold hover:text-ink"
           />
@@ -73,11 +80,6 @@ export async function SiteFooter() {
               </Link>
             </li>
             <li>
-              <Link href="/contact" className={link}>
-                Contact
-              </Link>
-            </li>
-            <li>
               <a href="#newsletter" className={link}>
                 Newsletter
               </a>
@@ -92,7 +94,7 @@ export async function SiteFooter() {
           <p>
             © {new Date().getFullYear()} {siteConfig.name}. All rights reserved.
           </p>
-          <p>{siteConfig.tagline}</p>
+          <p>{general.tagline}</p>
         </div>
       </div>
     </footer>

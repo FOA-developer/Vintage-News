@@ -31,7 +31,7 @@ const useColumns = () =>
     date: true,
   });
 
-type Query = { view: ListView; s?: string; cat?: string; tag?: string; m?: string };
+type Query = { view: ListView; s?: string; cat?: string; tag?: string; m?: string; author?: string };
 
 type Props = {
   items: PostListItem[];
@@ -46,6 +46,7 @@ type Props = {
   canPublish: boolean;
   trashedIds?: string[];
   tagName?: string;
+  authorName?: string;
 };
 
 const VIEW_LABELS: Record<ListView, string> = {
@@ -65,6 +66,7 @@ function buildHref(q: Query, extra: Record<string, string | number | undefined> 
   if (q.cat) p.set("cat", q.cat);
   if (q.tag) p.set("tag", q.tag);
   if (q.m) p.set("m", q.m);
+  if (q.author) p.set("author", q.author);
   for (const [k, v] of Object.entries(extra)) if (v !== undefined && v !== "") p.set(k, String(v));
   const qs = p.toString();
   return `/admin/posts${qs ? `?${qs}` : ""}`;
@@ -152,7 +154,7 @@ export function PostsList(props: Props) {
       onDelete={() => destroy([p.id])}
     />
   );
-  const filtered = !!(query.s || query.cat || query.tag || query.m);
+  const filtered = !!(query.s || query.cat || query.tag || query.m || query.author);
 
   return (
     <div className="space-y-4">
@@ -242,6 +244,15 @@ export function PostsList(props: Props) {
         </p>
       )}
 
+      {query.author && (
+        <p className="text-[14px] text-muted">
+          Showing posts by <strong className="text-ink">{props.authorName ?? "this user"}</strong>{" "}
+          <Link href={buildHref({ ...query, author: undefined })} className={wpLink}>
+            Show all authors
+          </Link>
+        </p>
+      )}
+
       {/* Bulk actions + filters + pagination */}
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         <div className="flex gap-2">
@@ -276,6 +287,7 @@ export function PostsList(props: Props) {
           {query.view !== "all" && <input type="hidden" name="post_status" value={query.view} />}
           {query.s && <input type="hidden" name="s" value={query.s} />}
           {query.tag && <input type="hidden" name="tag" value={query.tag} />}
+          {query.author && <input type="hidden" name="author" value={query.author} />}
           <label htmlFor="filter-by-date" className="sr-only">
             Filter by date
           </label>
@@ -424,7 +436,17 @@ export function PostsList(props: Props) {
                         <TitleCell post={p} isTrash={isTrash} />
                         {rowActions(p, true)}
                       </td>
-                      {columns.author !== false && <td className="py-3.5 pr-4">{p.author?.name ?? "—"}</td>}
+                      {columns.author !== false && (
+                        <td className="py-3.5 pr-4">
+                          {p.author ? (
+                            <Link href={buildHref({ view: query.view, author: p.author.id })} className={wpLink}>
+                              {p.author.name}
+                            </Link>
+                          ) : (
+                            "—"
+                          )}
+                        </td>
+                      )}
                       {columns.categories !== false && (
                         <td className="py-3.5 pr-4">
                           <TermLinks terms={p.categories} hrefFor={(id) => buildHref({ view: query.view, cat: id })} />
@@ -453,7 +475,7 @@ export function PostsList(props: Props) {
                   type="checkbox"
                   checked={allSelected}
                   onChange={toggleAll}
-                  className="size-5 accent-brand-green"
+                  className="size-6 accent-brand-green"
                 />
                 Select all
               </label>
@@ -471,7 +493,7 @@ export function PostsList(props: Props) {
                           checked={selected.includes(p.id)}
                           onChange={() => toggle(p.id)}
                           aria-label={`Select “${p.title}”`}
-                          className="mt-1 size-5 shrink-0 accent-brand-green"
+                          className="mt-1 size-6 shrink-0 accent-brand-green"
                         />
                         <div className="min-w-0 flex-1">
                           <TitleCell post={p} isTrash={isTrash} />
@@ -678,6 +700,7 @@ function Pagination({ total, totalPages, page, query }: Props) {
         cat: query.cat,
         tag: query.tag,
         m: query.m,
+        author: query.author,
       }}
       total={total}
       totalPages={totalPages}

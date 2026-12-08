@@ -48,4 +48,10 @@ export type ArchivePage = {
   totalPages: number;
 };
 
-export type StaticPage = { title: string; slug: string; content: string; updatedAt: string };
+export type StaticPage = {
+  title: string;
+  slug: string;
+  content: string;
+  updatedAt: string;
+  seo?: { metaTitle: string; metaDescription: string };
+};

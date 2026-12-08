@@ -118,7 +118,7 @@ export async function TermEditPage({ kind, params }: { kind: TermKind; params: P
     <AdminPage
       title={`Edit ${L.cap}`}
       actions={
-        <Link href={L.base} className={`${wpLink} text-[14px]`}>
+        <Link href={L.base} className={`${wpLink} inline-flex min-h-10 items-center text-[14px]`}>
           {L.cap === "Category" ? "All Categories" : "All Tags"}
         </Link>
       }

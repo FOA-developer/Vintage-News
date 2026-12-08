@@ -10,7 +10,7 @@ export function CategoryLabel({ post, className = "" }: { post: PostCard; classN
   return (
     <Link
       href={termPath("category", post.category.slug)}
-      className={`relative z-10 inline-block text-[11.5px] font-bold tracking-[0.14em] text-brand-green uppercase hover:text-brand-green-bright ${className}`}
+      className={`relative z-10 -my-1.5 inline-block py-1.5 text-[11.5px] font-bold tracking-[0.14em] text-brand-green uppercase hover:text-brand-green-bright ${className}`}
     >
       {post.category.name}
     </Link>

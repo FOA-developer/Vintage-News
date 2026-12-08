@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTagArchive, getLatest } from "@/lib/public/queries";
+import { getSettings } from "@/lib/settings/get";
 import { siteConfig } from "@/lib/site";
 import { ArchiveView } from "@/components/site/ArchiveView";
 
@@ -10,13 +11,14 @@ const pageOf = async (sp: Props["searchParams"]) => Math.max(1, Math.floor(Numbe
 export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
   const { slug } = await params;
   const page = await pageOf(searchParams);
-  const data = await getTagArchive(slug, page);
+  const [data, { seo }] = await Promise.all([getTagArchive(slug, page), getSettings()]);
   if (!data) return { title: "Page not found" };
   const path = `/tag/${data.term.slug}${page > 1 ? `?page=${page}` : ""}`;
   return {
     title: `${data.term.name}${page > 1 ? ` (page ${page})` : ""}`,
     description: data.term.description || `Stories tagged ${data.term.name} from ${siteConfig.name}.`,
     alternates: { canonical: path },
+    robots: seo.noindexTags ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "website",
       siteName: siteConfig.name,

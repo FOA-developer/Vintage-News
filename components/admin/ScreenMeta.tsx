@@ -58,7 +58,9 @@ export function ScreenMeta({ screenOptions, help, helpSidebar }: Props) {
                 aria-controls={`${id}-panel`}
                 onClick={() => setTab(i)}
                 className={`min-h-10 shrink-0 rounded-lg px-3 text-left text-[13px] font-medium whitespace-nowrap transition ${
-                  tab === i ? "bg-white text-brand-green shadow-sm ring-1 ring-admin-border" : "text-zinc-600 hover:bg-white/70 hover:text-ink"
+                  tab === i
+                    ? "bg-white text-brand-green shadow-sm ring-1 ring-admin-border"
+                    : "text-zinc-600 hover:bg-white/70 hover:text-ink"
                 }`}
               >
                 {t.title}
@@ -83,14 +85,26 @@ export function ScreenMeta({ screenOptions, help, helpSidebar }: Props) {
 
       <div className="flex justify-end gap-2">
         {screenOptions && (
-          <button type="button" onClick={() => toggle("options")} aria-expanded={open === "options"} aria-controls={`${id}-options`} className={tabButton("options")}>
+          <button
+            type="button"
+            onClick={() => toggle("options")}
+            aria-expanded={open === "options"}
+            aria-controls={`${id}-options`}
+            className={tabButton("options")}
+          >
             <SlidersHorizontal className="size-4" />
             Screen Options
             <ChevronDown className={`size-3.5 transition-transform ${open === "options" ? "rotate-180" : ""}`} />
           </button>
         )}
         {help && help.length > 0 && (
-          <button type="button" onClick={() => toggle("help")} aria-expanded={open === "help"} aria-controls={`${id}-help`} className={tabButton("help")}>
+          <button
+            type="button"
+            onClick={() => toggle("help")}
+            aria-expanded={open === "help"}
+            aria-controls={`${id}-help`}
+            className={tabButton("help")}
+          >
             <CircleHelp className="size-4" />
             Help
             <ChevronDown className={`size-3.5 transition-transform ${open === "help" ? "rotate-180" : ""}`} />

@@ -39,6 +39,7 @@ export type ListParams = {
   search?: string;
   category?: string;
   tag?: string;
+  author?: string;
   month?: string; // "YYYY-MM"
   page: number;
   perPage: number;
@@ -53,6 +54,10 @@ export async function listPosts(user: SessionUser, params: ListParams) {
     filter.categories = new Types.ObjectId(params.category);
   }
   if (params.tag && Types.ObjectId.isValid(params.tag)) filter.tags = new Types.ObjectId(params.tag);
+  // Filter by author (authors are already limited to their own posts by scopeFor).
+  if (params.author && Types.ObjectId.isValid(params.author) && can(user.role, "edit_others_posts")) {
+    filter.author = new Types.ObjectId(params.author);
+  }
   // Published/scheduled views are dated by publish date; the others by creation date (like WordPress).
   const dateField = params.view === "publish" || params.view === "future" ? "publishedAt" : "createdAt";
   const range = params.month ? monthRange(params.month) : null;

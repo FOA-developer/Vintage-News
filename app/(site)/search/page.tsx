@@ -61,6 +61,7 @@ export default async function SearchPage({ searchParams }: Props) {
                   </>
                 )}
               </p>
+              <h2 className="sr-only">Results</h2>
               <div className="space-y-6">
                 {results.posts.map((p) => (
                   <StoryRow key={p.id} post={p} showExcerpt />

@@ -60,7 +60,7 @@ export function Newsletter({ variant = "block" }: { variant?: "block" | "footer"
               required
               autoComplete="email"
               placeholder="Your email address"
-              className={`h-12 min-w-0 flex-1 rounded-md border px-4 text-base outline-none focus:ring-2 ${
+              className={`h-12 w-full min-w-0 shrink-0 rounded-md sm:w-auto sm:flex-1 border px-4 text-base outline-none focus:ring-2 ${
                 dark
                   ? "border-white/20 bg-white/10 text-white placeholder:text-white/50 focus:ring-brand-gold"
                   : "border-zinc-300 bg-white focus:border-brand-green focus:ring-brand-green/20"

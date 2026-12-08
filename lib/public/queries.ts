@@ -2,6 +2,7 @@ import "server-only";
 import { unstable_cache } from "next/cache";
 import { Types, type QueryFilter } from "mongoose";
 import { dbConnect } from "@/lib/db";
+import { getSettings } from "@/lib/settings/get";
 import { siteConfig } from "@/lib/site";
 import { Category, Page, Post, Tag, type PostDoc } from "@/models";
 import { CONTENT_REVALIDATE, CONTENT_TAG } from "./cache";
@@ -81,15 +82,14 @@ async function findCards(filter: QueryFilter<PostDoc>, limit: number, skip = 0):
 
 // ───────────────────────────── navigation ─────────────────────────────
 
-/** Main menu + "More" menu, following siteConfig.mainNav. */
+/** Main menu + "More" menu, following Settings → Menu. */
 export const getNavigation = cached(async (): Promise<{ main: NavCategory[]; more: NavCategory[] }> => {
   await dbConnect();
+  const { mainNav } = (await getSettings()).reading;
   const cats = await Category.find({ parent: null }).select("name slug").sort({ name: 1 }).lean();
   const bySlug = new Map(cats.map((c) => [c.slug, { name: c.name, slug: c.slug }]));
-  const main = siteConfig.mainNav.map((s) => bySlug.get(s)).filter((c): c is NavCategory => !!c);
-  const more = cats
-    .filter((c) => !(siteConfig.mainNav as readonly string[]).includes(c.slug))
-    .map((c) => ({ name: c.name, slug: c.slug }));
+  const main = mainNav.map((s) => bySlug.get(s)).filter((c): c is NavCategory => !!c);
+  const more = cats.filter((c) => !mainNav.includes(c.slug)).map((c) => ({ name: c.name, slug: c.slug }));
   return { main, more };
 }, "nav");
 
@@ -123,12 +123,13 @@ export const getHomeData = cached(async (): Promise<HomeData> => {
     }
   }
 
-  const cats = await Category.find({ slug: { $in: siteConfig.homeSections } })
+  const { homeSections } = (await getSettings()).reading;
+  const cats = await Category.find({ slug: { $in: homeSections } })
     .select("name slug description")
     .lean();
   const sections = (
     await Promise.all(
-      siteConfig.homeSections.map(async (slug) => {
+      homeSections.map(async (slug) => {
         const c = cats.find((x) => x.slug === slug);
         if (!c) return null;
         const ids = await withDescendants(c._id);
@@ -278,7 +279,7 @@ export const searchPosts = cached(
 export const getStaticPage = cached(async (slug: string): Promise<StaticPage | null> => {
   await dbConnect();
   const page = await Page.findOne({ slug: String(slug).toLowerCase(), status: "publish" })
-    .select("title slug content updatedAt")
+    .select("title slug content seo updatedAt")
     .lean();
   return page
     ? {
@@ -286,6 +287,7 @@ export const getStaticPage = cached(async (slug: string): Promise<StaticPage | n
         slug: page.slug,
         content: page.content ?? "",
         updatedAt: new Date(page.updatedAt).toISOString(),
+        seo: { metaTitle: page.seo?.metaTitle ?? "", metaDescription: page.seo?.metaDescription ?? "" },
       }
     : null;
 }, "static-page");

@@ -1,10 +1,27 @@
 import type { Metadata } from "next";
-import { ComingSoon } from "@/components/admin/ComingSoon";
+import { AdminPage, HelpSidebar } from "@/components/admin/AdminPage";
+import { UploadScreen } from "@/components/admin/media/UploadScreen";
 import { requireUser } from "@/lib/auth/session";
 
 export const metadata: Metadata = { title: "Upload New Media" };
 
-export default async function MediaNewPage() {
+const help = [
+  {
+    title: "Overview",
+    content: (
+      <p>
+        Tap <strong>Select Files</strong> to take a photo or choose images from your gallery (on a computer you can also
+        drag them in). Several at once is fine. Then tap <strong>Edit</strong> to add alternative text.
+      </p>
+    ),
+  },
+];
+
+export default async function NewMediaPage() {
   await requireUser("upload_files");
-  return <ComingSoon title="Upload New Media" phase={8} what="Upload images from your phone or computer." />;
+  return (
+    <AdminPage title="Upload New Media" help={help} helpSidebar={<HelpSidebar />}>
+      <UploadScreen />
+    </AdminPage>
+  );
 }

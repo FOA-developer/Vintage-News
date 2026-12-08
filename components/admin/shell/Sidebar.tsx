@@ -36,7 +36,10 @@ export function Sidebar({ menu, folded, onToggleFold }: Props) {
             const Icon = MENU_ICONS[item.icon];
             const isCurrent = active.parent === item.href;
             const children = item.children ?? [];
-            const flyoutVisibility = isCurrent || children.length === 0 ? iconOnlyHover : "group-hover/item:block group-focus-within/item:block";
+            const flyoutVisibility =
+              isCurrent || children.length === 0
+                ? iconOnlyHover
+                : "group-hover/item:block group-focus-within/item:block";
 
             return (
               <li
@@ -60,7 +63,13 @@ export function Sidebar({ menu, folded, onToggleFold }: Props) {
                 {isCurrent && children.length > 0 && (
                   <ul className={folded ? "hidden" : "mt-1 mb-2 hidden space-y-0.5 lg:block"}>
                     {children.map((child) => (
-                      <SubLink key={child.href} href={child.href} label={child.label} current={active.child === child.href} inline />
+                      <SubLink
+                        key={child.href}
+                        href={child.href}
+                        label={child.label}
+                        current={active.child === child.href}
+                        inline
+                      />
                     ))}
                   </ul>
                 )}
@@ -70,7 +79,12 @@ export function Sidebar({ menu, folded, onToggleFold }: Props) {
                   <ul className="min-w-52 rounded-xl bg-admin-flyout py-2 shadow-2xl ring-1 shadow-black/30 ring-white/10">
                     <li className="px-4 pt-1 pb-1.5 text-[13px] font-semibold text-white">{item.label}</li>
                     {children.map((child) => (
-                      <SubLink key={child.href} href={child.href} label={child.label} current={active.child === child.href} />
+                      <SubLink
+                        key={child.href}
+                        href={child.href}
+                        label={child.label}
+                        current={active.child === child.href}
+                      />
                     ))}
                   </ul>
                 </div>
@@ -86,7 +100,11 @@ export function Sidebar({ menu, folded, onToggleFold }: Props) {
           aria-pressed={folded}
           className="mx-2.5 mb-3 hidden h-11 items-center gap-3 rounded-lg px-3 text-[13px] text-admin-sidebar-text/80 transition hover:bg-white/[0.07] hover:text-white lg:flex"
         >
-          {folded ? <PanelLeftOpen className="size-[19px] shrink-0" /> : <PanelLeftClose className="size-[19px] shrink-0" />}
+          {folded ? (
+            <PanelLeftOpen className="size-[19px] shrink-0" />
+          ) : (
+            <PanelLeftClose className="size-[19px] shrink-0" />
+          )}
           <span className={folded ? "sr-only" : ""}>Collapse menu</span>
         </button>
       </nav>
@@ -94,7 +112,17 @@ export function Sidebar({ menu, folded, onToggleFold }: Props) {
   );
 }
 
-function SubLink({ href, label, current, inline = false }: { href: string; label: string; current: boolean; inline?: boolean }) {
+function SubLink({
+  href,
+  label,
+  current,
+  inline = false,
+}: {
+  href: string;
+  label: string;
+  current: boolean;
+  inline?: boolean;
+}) {
   return (
     <li>
       <Link
@@ -108,7 +136,9 @@ function SubLink({ href, label, current, inline = false }: { href: string; label
             : "text-admin-sidebar-text hover:bg-white/[0.07] hover:text-white focus-visible:bg-white/[0.07] focus-visible:outline-none"
         }`}
       >
-        {current && inline && <span aria-hidden="true" className="absolute left-[22px] h-4 w-0.5 rounded-full bg-brand-gold" />}
+        {current && inline && (
+          <span aria-hidden="true" className="absolute left-[22px] h-4 w-0.5 rounded-full bg-brand-gold" />
+        )}
         {label}
       </Link>
     </li>

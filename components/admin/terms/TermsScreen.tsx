@@ -96,7 +96,10 @@ export function TermsScreen(props: Props) {
           {"— ".repeat(t.depth)}
         </span>
       )}
-      <Link href={`${L.base}/${t.id}`} className="text-wp-link hover:text-wp-link-hover hover:underline">
+      <Link
+        href={`${L.base}/${t.id}`}
+        className="inline-block py-1 text-wp-link hover:text-wp-link-hover hover:underline"
+      >
         {t.name}
       </Link>
     </div>
@@ -126,7 +129,7 @@ export function TermsScreen(props: Props) {
   const countLink = (t: TermRow) => (
     <Link
       href={postsHref(kind, t.id)}
-      className={`${wpLink} tabular-nums`}
+      className={`${wpLink} underline tabular-nums`}
       aria-label={`${t.count} posts in ${t.name}`}
     >
       {t.count}
@@ -312,7 +315,7 @@ export function TermsScreen(props: Props) {
                     type="checkbox"
                     checked={allSelected}
                     onChange={toggleAll}
-                    className="size-5 accent-brand-green"
+                    className="size-6 accent-brand-green"
                   />
                   Select all
                 </label>
@@ -330,7 +333,7 @@ export function TermsScreen(props: Props) {
                             checked={selected.includes(t.id)}
                             onChange={() => toggle(t.id)}
                             aria-label={`Select “${t.name}”`}
-                            className="mt-1 size-5 shrink-0 accent-brand-green"
+                            className="mt-1 size-6 shrink-0 accent-brand-green"
                           />
                           <div className="min-w-0 flex-1">
                             {nameCell(t)}

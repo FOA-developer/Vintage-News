@@ -48,7 +48,7 @@ export function MobileDrawer({ open, onClose, menu, user }: Props) {
         aria-hidden="true"
         className={`absolute inset-0 bg-black/50 transition-opacity duration-200 ${open ? "opacity-100" : "opacity-0"}`}
       />
-      <nav
+      <div
         id="admin-drawer"
         role="dialog"
         aria-modal="true"
@@ -73,7 +73,7 @@ export function MobileDrawer({ open, onClose, menu, user }: Props) {
         </div>
 
         <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-          <Avatar name={user.name} size={40} />
+          <Avatar name={user.name} url={user.avatarUrl} size={40} />
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-white">{user.name}</p>
             <p className="text-xs text-admin-sidebar-text/80">{ROLE_LABELS[user.role]}</p>
@@ -130,7 +130,12 @@ export function MobileDrawer({ open, onClose, menu, user }: Props) {
                               current ? "font-semibold text-white" : "active:bg-white/10"
                             }`}
                           >
-                            {current && <span aria-hidden="true" className="absolute left-[25px] h-4 w-0.5 rounded-full bg-brand-gold" />}
+                            {current && (
+                              <span
+                                aria-hidden="true"
+                                className="absolute left-[25px] h-4 w-0.5 rounded-full bg-brand-gold"
+                              />
+                            )}
                             {child.label}
                           </Link>
                         </li>
@@ -144,18 +149,26 @@ export function MobileDrawer({ open, onClose, menu, user }: Props) {
         </ul>
 
         <div className="shrink-0 space-y-0.5 border-t border-white/10 px-2.5 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))]">
-          <a href="/" target="_blank" rel="noopener" className="flex h-12 items-center gap-3.5 rounded-lg px-3 text-[15px] active:bg-white/10">
+          <a
+            href="/"
+            target="_blank"
+            rel="noopener"
+            className="flex h-12 items-center gap-3.5 rounded-lg px-3 text-[15px] active:bg-white/10"
+          >
             <ExternalLink className="size-5" />
             Visit site
           </a>
           <form action={logoutAction}>
-            <button type="submit" className="flex h-12 w-full items-center gap-3.5 rounded-lg px-3 text-[15px] text-red-300 active:bg-white/10">
+            <button
+              type="submit"
+              className="flex h-12 w-full items-center gap-3.5 rounded-lg px-3 text-[15px] text-red-300 active:bg-white/10"
+            >
               <LogOut className="size-5" />
               Log Out
             </button>
           </form>
         </div>
-      </nav>
+      </div>
     </div>
   );
 }

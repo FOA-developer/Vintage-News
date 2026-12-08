@@ -9,7 +9,10 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { siteConfig } from "@/lib/site";
 import type { EditorState } from "./editor/state";
 
-type Shown = Pick<EditorState, "title" | "content" | "featuredImage" | "publishedAt" | "categories" | "tags" | "excerpt">;
+type Shown = Pick<
+  EditorState,
+  "title" | "content" | "featuredImage" | "publishedAt" | "categories" | "tags" | "excerpt"
+>;
 const FRESH_MS = 10 * 60 * 1000;
 
 /**
@@ -43,7 +46,11 @@ export function PostPreview({ post, categoryNames }: { post: PostEditData; categ
         <span className="inline-flex items-center gap-2 font-semibold">
           <Eye className="size-4" /> Preview: not visible to the public
         </span>
-        <button type="button" onClick={() => window.close()} className="inline-flex min-h-9 items-center gap-1 rounded-md px-2 hover:bg-amber-200">
+        <button
+          type="button"
+          onClick={() => window.close()}
+          className="inline-flex min-h-9 items-center gap-1 rounded-md px-2 hover:bg-amber-200"
+        >
           <X className="size-4" /> Close
         </button>
       </div>
@@ -65,7 +72,11 @@ export function PostPreview({ post, categoryNames }: { post: PostEditData; categ
         {shown.featuredImage?.url && (
           <figure className="mt-6">
             {/* eslint-disable-next-line @next/next/no-img-element -- preview only */}
-            <img src={cldUrl(shown.featuredImage.url, "w_1200,c_limit,f_auto,q_auto")} alt={shown.featuredImage.alt} className="w-full rounded-md" />
+            <img
+              src={cldUrl(shown.featuredImage.url, "w_1200,c_limit,f_auto,q_auto")}
+              alt={shown.featuredImage.alt}
+              className="w-full rounded-md"
+            />
           </figure>
         )}
         <div className="post-content mt-6" dangerouslySetInnerHTML={{ __html: shown.content }} />
