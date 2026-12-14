@@ -6,7 +6,6 @@ import { phoneHref } from "@/lib/settings/types";
 import { siteConfig } from "@/lib/site";
 import { termPath } from "@/lib/terms/types";
 import { BrandLogo } from "@/components/BrandLogo";
-import { Newsletter } from "./Newsletter";
 import { SocialLinks } from "./SocialIcons";
 
 const heading = "mb-3 text-[13px] font-bold tracking-[0.12em] text-brand-gold uppercase";
@@ -18,7 +17,7 @@ export async function SiteFooter() {
   return (
     <footer className="mt-12 bg-[#0f3a1b] text-white">
       <div className="h-1 bg-brand-gold" />
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_0.8fr_1.2fr]">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1.2fr_0.8fr]">
         <div>
           <Link href="/" className="flex items-center gap-3">
             <BrandLogo size={64} />
@@ -79,15 +78,8 @@ export async function SiteFooter() {
                 About Us
               </Link>
             </li>
-            <li>
-              <a href="#newsletter" className={link}>
-                Newsletter
-              </a>
-            </li>
           </ul>
         </nav>
-
-        <Newsletter variant="footer" />
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4 text-[13px] text-white/60 sm:flex-row sm:justify-between">

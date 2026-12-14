@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { cldUrl } from "@/lib/cloudinary-url";
+import { postPath } from "@/lib/posts/url";
+import { absoluteUrl, cardText, shareImage } from "@/lib/public/share";
 import { getArticle, getLatest, getRelated, getStaticPage, textSnippet } from "@/lib/public/queries";
 import { getDefaultPage } from "@/lib/public/default-pages";
 import { getSettings } from "@/lib/settings/get";
@@ -12,48 +13,46 @@ type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getArticle(slug);
+  const settings = await getSettings();
   if (post) {
-    const description = post.seo.metaDescription || post.excerpt || textSnippet(post.content, 160);
-    const share = (await getSettings()).seo.shareImage.url;
-    const image = post.image
-      ? cldUrl(post.image.url, "w_1200,h_630,c_fill,g_auto,f_jpg,q_auto")
-      : share
-        ? cldUrl(share, "w_1200,h_630,c_fill,g_auto,f_jpg,q_auto")
-        : new URL(siteConfig.logo, siteConfig.url).toString();
+    // Share card (WhatsApp, Facebook, X, Telegram, LinkedIn…): built here on the server from the article.
+    const title = post.seo.metaTitle || post.title;
+    const description = cardText(post.seo.metaDescription || post.excerpt || textSnippet(post.content, 200));
+    const url = absoluteUrl(postPath(post.slug));
+    const image = shareImage({ image: post.image?.url, settingsImage: settings.seo.shareImage.url, alt: post.image?.alt || post.title });
     return {
       title: { absolute: post.seo.metaTitle || `${post.title} | ${siteConfig.name}` },
       description,
-      alternates: { canonical: `/${post.slug}` },
+      alternates: { canonical: url },
       openGraph: {
         type: "article",
         siteName: siteConfig.name,
-        title: post.seo.metaTitle || post.title,
+        locale: "en_NG",
+        title,
         description,
-        url: `/${post.slug}`,
-        images: [{ url: image, width: 1200, height: 630, alt: post.image?.alt || post.title }],
+        url,
+        images: [image],
         publishedTime: post.publishedAt,
         modifiedTime: post.updatedAt,
         authors: [post.author],
         section: post.categories[0]?.name,
         tags: post.tags.map((t) => t.name),
       },
-      twitter: { card: "summary_large_image", title: post.seo.metaTitle || post.title, description, images: [image] },
+      twitter: { card: "summary_large_image", title, description, images: [{ url: image.url, alt: image.alt }] },
     };
   }
-  const page = (await getStaticPage(slug)) ?? getDefaultPage(slug, await getSettings());
+  const page = (await getStaticPage(slug)) ?? getDefaultPage(slug, settings);
   if (page) {
-    const description = page.seo?.metaDescription || textSnippet(page.content, 160);
+    const title = page.seo?.metaTitle || page.title;
+    const description = cardText(page.seo?.metaDescription || textSnippet(page.content, 200));
+    const url = absoluteUrl(`/${page.slug}`);
+    const image = shareImage({ settingsImage: settings.seo.shareImage.url, alt: siteConfig.name });
     return {
       title: page.seo?.metaTitle ? { absolute: page.seo.metaTitle } : page.title,
       description,
-      alternates: { canonical: `/${page.slug}` },
-      openGraph: {
-        type: "website",
-        siteName: siteConfig.name,
-        title: page.seo?.metaTitle || page.title,
-        description,
-        url: `/${page.slug}`,
-      },
+      alternates: { canonical: url },
+      openGraph: { type: "website", siteName: siteConfig.name, locale: "en_NG", title, description, url, images: [image] },
+      twitter: { card: "summary_large_image", title, description, images: [{ url: image.url, alt: image.alt }] },
     };
   }
   return { title: "Page not found" };

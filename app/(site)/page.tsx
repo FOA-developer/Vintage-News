@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import { cldUrl } from "@/lib/cloudinary-url";
+import { absoluteUrl, shareImage } from "@/lib/public/share";
 import { getHomeData } from "@/lib/public/queries";
 import { getSettings } from "@/lib/settings/get";
 import { siteConfig } from "@/lib/site";
 import { termPath } from "@/lib/terms/types";
 import { AdSlot } from "@/components/site/AdSlot";
 import { HeadlineItem, LatestList, LeadStory, StoryCard, StoryRow } from "@/components/site/cards";
-import { Newsletter } from "@/components/site/Newsletter";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { StayConnected } from "@/components/site/StayConnected";
 import type { HomeSection } from "@/lib/public/types";
@@ -15,15 +14,14 @@ export async function generateMetadata(): Promise<Metadata> {
   const { general, seo } = await getSettings();
   const title = seo.homeTitle || `${siteConfig.name} | ${general.tagline}`;
   const description = seo.homeDescription || general.description;
-  const image = seo.shareImage.url
-    ? cldUrl(seo.shareImage.url, "w_1200,h_630,c_fill,g_auto,f_jpg,q_auto")
-    : new URL(siteConfig.logo, siteConfig.url).toString();
+  const image = shareImage({ settingsImage: seo.shareImage.url, alt: siteConfig.name });
+  const url = absoluteUrl("/");
   return {
     title: { absolute: title },
     description,
-    alternates: { canonical: "/" },
-    openGraph: { type: "website", siteName: siteConfig.name, title, description, url: "/", images: [image] },
-    twitter: { card: "summary_large_image", title, description, images: [image] },
+    alternates: { canonical: url },
+    openGraph: { type: "website", siteName: siteConfig.name, locale: "en_NG", title, description, url, images: [image] },
+    twitter: { card: "summary_large_image", title, description, images: [{ url: image.url, alt: image.alt }] },
   };
 }
 
@@ -101,12 +99,10 @@ export default async function HomePage() {
                   ))}
                 </div>
                 {i === 0 && <StayConnected whatsapp={social.whatsappChannel} telegram={social.telegram} />}
-                {i === 1 && <Newsletter />}
                 {i === 2 && <AdSlot size="billboard" className="hidden md:block" />}
               </div>
             ))}
             {pairs.length < 1 && <StayConnected whatsapp={social.whatsappChannel} telegram={social.telegram} />}
-            {pairs.length < 2 && <Newsletter />}
           </div>
         </>
       )}

@@ -24,7 +24,7 @@ export function publishLabels(opts: {
   }
   if (opts.savedStatus === "publish") return { primary: "Update", save: null };
   return {
-    primary: future ? "Schedule" : "Publish",
+    primary: future ? "Schedule" : opts.savedStatus === "pending" ? "Approve & Publish" : "Publish",
     save: opts.status === "pending" ? "Save as Pending" : "Save Draft",
   };
 }

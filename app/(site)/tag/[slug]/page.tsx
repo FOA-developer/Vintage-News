@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTagArchive, getLatest } from "@/lib/public/queries";
 import { getSettings } from "@/lib/settings/get";
+import { absoluteUrl, shareImage } from "@/lib/public/share";
 import { siteConfig } from "@/lib/site";
 import { ArchiveView } from "@/components/site/ArchiveView";
 
@@ -13,18 +14,24 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const page = await pageOf(searchParams);
   const [data, { seo }] = await Promise.all([getTagArchive(slug, page), getSettings()]);
   if (!data) return { title: "Page not found" };
+  const description = data.term.description || `Stories tagged ${data.term.name} from ${siteConfig.name}.`;
+  const image = shareImage({ settingsImage: seo.shareImage.url, alt: siteConfig.name });
   const path = `/tag/${data.term.slug}${page > 1 ? `?page=${page}` : ""}`;
   return {
     title: `${data.term.name}${page > 1 ? ` (page ${page})` : ""}`,
-    description: data.term.description || `Stories tagged ${data.term.name} from ${siteConfig.name}.`,
-    alternates: { canonical: path },
+    description,
+    alternates: { canonical: absoluteUrl(path) },
     robots: seo.noindexTags ? { index: false, follow: true } : undefined,
     openGraph: {
       type: "website",
       siteName: siteConfig.name,
+      locale: "en_NG",
       title: `${data.term.name} | ${siteConfig.name}`,
-      url: path,
+      description,
+      url: absoluteUrl(path),
+      images: [image],
     },
+    twitter: { card: "summary_large_image", title: `${data.term.name} | ${siteConfig.name}`, description, images: [{ url: image.url, alt: image.alt }] },
   };
 }
 

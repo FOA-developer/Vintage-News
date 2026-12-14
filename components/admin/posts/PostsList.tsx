@@ -4,7 +4,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { Loader2, Search, Star, Zap } from "lucide-react";
+import { Check, Loader2, Search, Star, Zap } from "lucide-react";
 import { bulkPosts, emptyTrash, type BulkInput } from "@/lib/posts/actions";
 import { formatListDate, formatMonthKey } from "@/lib/dates";
 import { POSTS_PER_PAGE_COOKIE, type CategoryOption, type ListView, type PostListItem } from "@/lib/posts/types";
@@ -112,6 +112,16 @@ export function PostsList(props: Props) {
 
   const trash = (ids: string[]) => run({ ids, action: "trash" }, (n) => `${plural(n)} moved to the Trash.`, true);
   const restore = (ids: string[]) => run({ ids, action: "restore" }, (n) => `${plural(n)} restored from the Trash.`);
+  const approve = (ids: string[]) =>
+    run(
+      {
+        ids,
+        action: "edit",
+        edit: { status: "publish", addCategories: [], addTags: [], featured: null, breaking: null },
+      },
+      (n) =>
+        n === 1 ? "Post approved and published. It’s now live on the site." : `${n} posts approved and published.`,
+    );
   const destroy = (ids: string[]) => {
     if (!window.confirm(`Delete ${plural(ids.length)} permanently? This can't be undone.`)) return;
     void run({ ids, action: "delete" }, (n) => `${plural(n)} permanently deleted.`);
@@ -149,6 +159,7 @@ export function PostsList(props: Props) {
       isTrash={isTrash}
       hoverOnly={hoverOnly}
       onQuickEdit={() => setQuickEditId(p.id)}
+      onApprove={props.canPublish && p.status === "pending" ? () => void approve([p.id]) : undefined}
       onTrash={() => void trash([p.id])}
       onRestore={() => void restore([p.id])}
       onDelete={() => destroy([p.id])}
@@ -568,6 +579,7 @@ function RowActions({
   isTrash,
   hoverOnly,
   onQuickEdit,
+  onApprove,
   onTrash,
   onRestore,
   onDelete,
@@ -576,6 +588,7 @@ function RowActions({
   isTrash: boolean;
   hoverOnly: boolean;
   onQuickEdit: () => void;
+  onApprove?: () => void;
   onTrash: () => void;
   onRestore: () => void;
   onDelete: () => void;
@@ -598,6 +611,19 @@ function RowActions({
       );
     }
   } else {
+    if (onApprove && post.canEdit) {
+      actions.push(
+        <button
+          key="a"
+          type="button"
+          onClick={onApprove}
+          className="inline-flex min-h-9 items-center gap-1 text-[13.5px] font-semibold text-brand-green hover:underline md:min-h-7"
+        >
+          <Check className="size-4" aria-hidden="true" />
+          Approve
+        </button>,
+      );
+    }
     if (post.canEdit) {
       actions.push(
         <Link key="e" href={`/admin/posts/${post.id}/edit`} className={link}>
